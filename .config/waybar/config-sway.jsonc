@@ -8,6 +8,7 @@
   // Choose the order of the modules
   "modules-left": [
     "custom/launcher",
+    "mpris",
     "sway/workspaces",
     "sway/mode",
     // "custom/fan_light",
@@ -25,9 +26,33 @@
     "idle_inhibitor",
     "custom/brightness",
     "backlight",
+    "keyboard-state",
     "sway/language",
     "clock",
   ],
+
+  "mpris": {
+    "format": "{status_icon} {dynamic}",
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "status-icons": {
+      "playing": "▶",
+      "paused": "⏸",
+    },
+    "dynamic-order": ["artist", "title"],
+    "dynamic-len": 40, // truncate long titles
+    // "ignored-players": ["firefox"],  // hide browser tabs if you only want music
+    "tooltip-format": "{player}: {artist} - {title} ({position}/{length})",
+  },
+
+  "keyboard-state": {
+    "capslock": true,
+    "numlock": false,
+    "format": "{icon}",
+    "format-icons": {
+      "locked": "CAPS", // or a Nerd Font glyph, e.g. nf-md-apple_keyboard_caps
+      "unlocked": "",
+    },
+  },
 
   // Modules configuration
   "sway/workspaces": {

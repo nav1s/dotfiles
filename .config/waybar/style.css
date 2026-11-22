@@ -6,6 +6,24 @@
   min-height: 0;
 }
 
+#mpris {
+  padding: 0 5px;
+}
+
+#mpris.paused {
+  color: #888888;
+}
+#keyboard-state label {
+  padding: 0;
+}
+
+#keyboard-state label.locked {
+  padding: 0 5px;
+  margin-right: 5px;
+  background-color: #eb4d4b;
+  color: #ffffff;
+}
+
 window#waybar {
   background-color: #232832;
   color: #ffffff;
