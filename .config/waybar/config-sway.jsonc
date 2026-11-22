@@ -189,6 +189,5 @@
     "on-click-right": "rofi -modi drun -show drun -config ~/.config/rofi/rofidmenu.rasi",
     "on-click": "rofi -modi drun -show drun -config ~/.config/rofi/rofidmenu.rasi",
     "tooltip": false,
-    "rotate": 270,
   },
 }
