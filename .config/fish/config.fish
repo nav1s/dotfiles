@@ -18,19 +18,12 @@ function while1
     end
 end
 
-# setup command completions
-complete -c cht.sh -xa '$(cht.sh :list)'
-# complete -c tldr -xa (tldr --list | sed 's/\W/ /g')
-# from https://gist.github.com/soraxas/00b7e3f8342e81d2b1908e91c0eb2a9d
-complete -x -c tldr -a '(printf "%s\n" ~/.cache/tldr/pages/**/*.md | sed -r "s:^.*/([^/]*)/([^/]*)\.md:\2\t\1:")'
-
 ## Variables ##
 # set the shell to fish to drop into it when using ranger, su and tmux
 set --export SHELL /usr/bin/fish
 # set ledger journal path
 set --export LEDGER_FILE ~/.local/share/sync/portal/important-docs/journal/current.journal
-set -U tide_toolbox_bg_color 008c44
-bind -M insert \cw 'echo 1'
+set -U tide_toolbox_bg_color 458B74
 
 ## Abbreviations ##
 
@@ -41,18 +34,9 @@ abbr --add -- ll 'lsd -lah'
 abbr --add -- ls 'lsd -lah'
 abbr --add -- rm trash
 abbr --add -- st 'env TERM=xterm-256color ssh'
-abbr --add -- rwd 'cd (cat /tmp/termwd)'
 abbr --add -- ssh-keygen 'ssh-keygen -t ed25519'
-abbr --add -- cp 'cpg -g'
-abbr --add -- mv 'mvg -g'
 abbr --add -- lsb 'lsblk -f'
-
-# utils
-abbr --add -- c cht.sh
 abbr --add -- td tldr
-abbr --add -- radeontop 'radeontop --color'
-abbr --add -- swd 'pwd > /tmp/termwd'
-abbr --add -- hx helix
 
 # zfs
 abbr --add -- zlt "zfs list -t snapshot | rg --invert-match 'var'"
@@ -79,20 +63,6 @@ abbr --add -- yp 'yadm push'
 abbr --add -- yc 'yadm commit -m'
 abbr --add -- yd 'yadm diff'
 
-# git
-abbr --add -- g git
-abbr --add -- gcl 'git clone'
-abbr --add -- gcm 'git commit -m'
-abbr --add -- ga 'git add'
-abbr --add -- gl 'git log'
-abbr --add -- gst 'git status'
-abbr --add -- gap 'git add -p'
-abbr --add -- gcd 'git clone --depth 1'
-abbr --add -- gr 'git reset'
-abbr --add -- gp 'git push'
-abbr --add -- gd 'git diff'
-abbr --add -- gre 'git remote'
-
 # adb
 abbr adi adb install
 abbr add adb devices
@@ -115,7 +85,50 @@ abbr pql pacman --query --list
 abbr ysi yay --sync --info
 
 abbr bi "bluetoothctl info | grep -i battery"
-abbr ci codium-insiders
+
+# git abbrs
+abbr gl git log
+abbr gr git reset
+abbr gch git checkout
+abbr gst git status
+abbr gd git diff
+abbr gps git push
+abbr gpf git push --force-with-lease
+abbr gpu git pull
+abbr ga git add
+abbr gap git add -p
+abbr gcs git commit --signoff
+abbr gca git commit --amend
+# k8s abbrs
+abbr kaf kubectl apply -f
+abbr kdf kubectl delete -f
+abbr kg kubectl get
+abbr kgp kubectl get pods
+abbr kgd kubectl get da
+abbr kgs kubectl get secrettavolume
+abbr kd kubectl delete
+abbr kds kubectl describe
+abbr ke kubectl edit
+abbr v virtctl
+abbr po podman
+abbr k kubectl
+# make abbrs
+abbr mad make cluster-down
+abbr mup make cluster-up
+abbr msy make cluster-sync
+abbr msc make cluster-sync-cdi
+# oc abbrs
+# get abbrs
+abbr ocg oc get
+abbr ocgp oc get pods
+abbr ocgd oc get dv
+# other abbrs
+abbr oce oc edit
+abbr ocep oc edit pod
+abbr ocd oc delete
+abbr ocaf oc apply -f
+abbr ocdf oc delete -f
+abbr ocdp oc delete pods
 
 # pnpm
 set -gx PNPM_HOME "/home/work/.local/share/pnpm"
@@ -123,3 +136,6 @@ if not string match -q -- $PNPM_HOME $PATH
     set -gx PATH "$PNPM_HOME" $PATH
 end
 # pnpm end
+
+# opencode
+fish_add_path /home/avneta/.opencode/bin
