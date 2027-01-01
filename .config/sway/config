@@ -310,6 +310,7 @@ mode "anki-utils" {
 bindsym --to-code $mod+p mode "screenshot-utils"
 mode "screenshot-utils" {
         bindsym --to-code a exec flameshot gui
+        bindsym --to-code s exec grim -g "$(slurp)" - | wl-copy
         bindsym --to-code d exec flameshot gui --invert --region 837x926+91+120
         bindsym --to-code f exec flameshot gui --region 837x926+91+120
 
